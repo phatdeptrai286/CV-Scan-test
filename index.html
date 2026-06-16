@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentAI Pro - ATS CV Scanner & Intelligence</title>
+  <style>
+    /* Elegant Sophisticated Dark Theme Stylesheet */
+    :root {
+      --bg-darker: #0A0A0A;
+      --bg-dark: #121212;
+      --bg-panel: #1A1A1A;
+      --border-gray: #2D2D2D;
+      --teal-primary: #2DD4BF;
+      --teal-hover: #0D9488;
+      --blue-accent: #3B82F6;
+      --amber-accent: #F59E0B;
+      --red-accent: #EF4444;
+      --text-white: #FFFFFF;
+      --text-gray-300: #D1D5DB;
+      --text-gray-400: #9CA3AF;
+      --text-gray-500: #6B7280;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-darker);
+      color: var(--text-gray-300);
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+    * { box-sizing: border-box; }
+    
+    /* Layout */
+    .app-sidebar {
+      width: 260px;
+      background-color: var(--bg-dark);
+      border-right: 1px solid var(--border-gray);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .app-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .app-header {
+      height: 70px;
+      border-bottom: 1px solid var(--border-gray);
+      background-color: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+    .app-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    /* Core Navigation */
+    .brand-section {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+    .nav-links {
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: var(--text-gray-400);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-item:hover, .nav-item.active {
+      background-color: var(--bg-panel);
+      color: var(--teal-primary);
+    }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-gray);
+      font-size: 11px;
+      color: var(--text-gray-500);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Cards & Components */
+    .panel-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .kpi-tile {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-gray);
+      padding: 16px;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-white);
+      margin: 8px 0 4px 0;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--teal-primary);
+    }
+
+    /* Tables */
+    .ats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .ats-table th {
+      background-color: var(--bg-dark);
+      color: var(--text-gray-400);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-gray);
+    }
+    .ats-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+    .ats-table tr:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-teal { background-color: rgba(45, 212, 191, 0.1); color: var(--teal-primary); border: 1px solid rgba(45, 212, 191, 0.2); }
+    .badge-blue { background-color: rgba(59, 130, 246, 0.1); color: var(--blue-accent); border: 1px solid rgba(59, 130, 246, 0.2); }
+    .badge-amber { background-color: rgba(245, 158, 11, 0.1); color: var(--amber-accent); border: 1px solid rgba(245, 158, 11, 0.2); }
+    .badge-red { background-color: rgba(239, 68, 68, 0.1); color: var(--red-accent); border: 1px solid rgba(239, 68, 68, 0.2); }
+
+    /* Inputs & Buttons */
+    .form-control, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      color: var(--text-text-white);
+      color: white;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--teal-primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-teal {
+      background-color: var(--teal-primary);
+      color: var(--bg-darker);
+    }
+    .btn-teal:hover { background-color: var(--teal-hover); }
+    .btn-dark {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-gray);
+      color: var(--text-white);
+    }
+    .btn-dark:hover { background-color: var(--bg-panel); }
+
+    /* Custom Layouts */
+    .upload-dragzone {
+      border: 2px dashed var(--border-gray);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      background-color: var(--bg-dark);
+      transition: all 0.2s;
+    }
+    .upload-dragzone:hover {
+      border-color: var(--teal-primary);
+      background-color: rgba(45, 212, 191, 0.02);
+    }
+    .detail-section {
+      border-bottom: 1px solid var(--border-gray);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    
+    /* Interactive structures */
+    .pipeline-bar {
+      height: 8px;
+      background-color: var(--bg-dark);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .pipeline-fill {
+      height: 100%;
+      background-color: var(--val-color, var(--teal-primary));
+    }
+    .weight-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .weight-slider-row label {
+      width: 180px;
+      font-size: 12.5px;
+    }
+    .weight-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal-primary);
+    }
+    .weight-slider-row span {
+      width: 48px;
+      text-align: right;
+      font-family: monospace;
+      font-weight: bold;
+    }
+
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Print Views */
+    @media print {
+      body * { display: none !important; }
+      #candidate-detail-sheet, #candidate-detail-sheet * { display: block !important; }
+      #candidate-detail-sheet {
+        background-color: white !important;
+        color: black !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+      .print-hidden { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Navigation panel -->
+  <div class="app-sidebar">
+    <div class="brand-section">
+      <svg width="20" height="20" viewBox="0 0 24 24" style="color:var(--teal-primary);"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 0 0-5 5c0 1.25.46 2.4 1.21 3.29M12 17a5 5 0 0 0 5-5c0-1.25-.46-2.4-1.21-3.29M12 7v10"/></svg>
+      TalentAI Pro
+    </div>
+    
+    <div class="nav-links">
+      <div class="nav-item active" onclick="switchTab('dashboard')" id="nav-dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="10" rx="1"/><rect width="7" height="5" x="3" y="14" rx="1"/></svg>
+        Dashboard Tổng quan
+      </div>
+      <div class="nav-item" onclick="switchTab('jobs')" id="nav-jobs">
+        <svg width="18" height="18" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Quản lý Vị trí (JD)
+      </div>
+      <div class="nav-item" onclick="switchTab('upload')" id="nav-upload">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+        Scan & Phân tích CV
+      </div>
+      <div class="nav-item" onclick="switchTab('candidates')" id="nav-candidates">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Danh sách Ứng viên
+      </div>
+      <div class="nav-item" onclick="switchTab('prd')" id="nav-prd">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        System Blueprint PRD
+      </div>
+    </div>
+
+    <!-- Usage status footer -->
+    <div class="sidebar-footer">
+      <div>Account: <strong style="color:white;">pthongphat286</strong></div>
+      <div>Phân quyền: Executive PM</div>
+      <div style="margin-top:4px; font-size:10px;">
+        TS Sử dụng CV: 68%
+        <div class="pipeline-bar"><div class="pipeline-fill" style="width: 68%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workspace area -->
+  <div class="app-main">
+    <div class="app-header">
+      <div id="header-context">
+        <h2 style="margin:0; font-size:18px; color:white;" id="header-title">Màn hình Chỉ số Tổng quan</h2>
+        <div style="font-size:12px; color:var(--text-gray-500); margin-top:2px;" id="header-desc">Số liệu thống kê, hiệu suất sơ lọc của các kênh tuyển dụng.</div>
+      </div>
+      <div>
+        <select class="form-select" id="header-job-filter" style="width:240px;" onchange="changeActiveJob(this.value)">
+          <!-- Loaded dynamically -->
+        </select>
+      </div>
+    </div>
+
+    <div class="app-viewport" id="app-viewport">
+      <!-- Dynamic views go here -->
+    </div>
+  </div>
+
+  <script>
+    /* COMPACT ROBUST RECONFIGURABLE SYSTEM STATES */
+    const SAMPLE_JOBS = [
+      {
+        id: "job-1",
+        title: "Chuyên viên Thu mua Cấp cao (Senior Procurement)",
+        department: "Supply Chain",
+        hiringManager: "Nguyễn Minh Trí",
+        location: "Hồ Chí Minh, Việt Nam",
+        employmentType: "Full-time",
+        description: "Quản lý nhà cung cấp, đàm phán hợp đồng, tối ưu hóa mua sắm.",
+        keyResponsibilities: ["Đàm phán hợp đồng", "Đánh giá nhà cung ứng", "Tích hợp hệ thống SAP MM"],
+        requiredSkills: ["SAP MM", "Negotiation", "Supplier Evaluation", "Cost Analysis", "Contract Management"],
+        preferredSkills: ["Power BI", "SQL", "Lean Six Sigma"],
+        requiredExperience: "Tối thiểu 5 năm",
+        educationRequirements: "Tốt nghiệp Đại học chuyên ngành Kinh tế, Ngoại thương hoặc liên quan.",
+        languageRequirements: "Tiếng Anh thông thạo (IELTS 6.5 trở lên).",
+        certifications: ["CPSM", "CIPS", "PMP"],
+        weights: { technicalSkills: 35, relevantExperience: 30, education: 10, language: 10, certifications: 5, culturalFit: 10 },
+        createdAt: "2026-06-01"
+      },
+      {
+        id: "job-2",
+        title: "Kỹ sư React Frontend Cấp cao (Frontend Dev)",
+        department: "Product Engineering",
+        hiringManager: "Trần Hoàng Nam",
+        location: "Hà Nội, Việt Nam",
+        employmentType: "Full-time",
+        description: "Thiết kế cấu trúc App React lớn, tối ưu hóa render và hiệu năng.",
+        keyResponsibilities: ["Phát triển features", "Tối ưu hóa Core Web Vitals", "Cài đặt Design System"],
+        requiredSkills: ["React 18+", "TypeScript", "Tailwind CSS", "State Management (Redux/Zustand)", "Performance Optimization"],
+        preferredSkills: ["Next.js", "Websockets", "Motion UI", "CI/CD"],
+        requiredExperience: "Tối thiểu 5 năm",
+        educationRequirements: "Tốt nghiệp Đại học CNTT hoặc Điện tử viễn thông.",
+        languageRequirements: "Đọc viết kỹ thuật tốt (TOEIC 700+).",
+        certifications: ["AWS Certified Developer", "Scrum Master"],
+        weights: { technicalSkills: 40, relevantExperience: 30, education: 10, language: 5, certifications: 5, culturalFit: 10 },
+        createdAt: "2026-06-05"
+      },
+      {
+        id: "job-3",
+        title: "Kế toán trưởng (Chief Accountant)",
+        department: "Finance & Accounting",
+        hiringManager: "Phạm Thùy Linh",
+        location: "Hồ Chí Minh, Việt Nam",
+        employmentType: "Full-time",
+        description: "Quản lý, điều hành phòng kế toán, quyết toán thuế, báo cáo VAS/IFRS.",
+        keyResponsibilities: ["Báo cáo CIT/VAT thuế", "Điều hành phòng kế toán", "Cân dối công nợ"],
+        requiredSkills: ["VAS", "IFRS", "Corporate Tax Filing", "Financial Reporting", "Internal Audit"],
+        preferredSkills: ["ERP SAP FICO", "Advanced Excel"],
+        requiredExperience: "Tối thiểu 8 năm",
+        educationRequirements: "Tốt nghiệp tài chính, kế kiểm toán.",
+        languageRequirements: "Tiếng Anh chuyên ngành tốt.",
+        certifications: ["CPA", "ACCA", "Chief Accountant Certificate"],
+        weights: { technicalSkills: 35, relevantExperience: 35, education: 10, language: 5, certifications: 10, culturalFit: 5 },
+        createdAt: "2026-06-08"
+      }
+    ];
+
+    const SAMPLE_CANDIDATES = [
+      {
+        id: "cand-1",
+        jobId: "job-1",
+        fullName: "Lê Minh Trí",
+        email: "tri.leminh@gmail.com",
+        phone: "0901 234 567",
+        location: "Quận 7, TP. Hồ Chí Minh",
+        linkedinUrl: "https://linkedin.com/in/tri-le-procurement",
+        portfolioUrl: "https://tri-le.me/projects",
+        education: [{ degree: "Cử nhân Kinh tế đối ngoại", major: "Kinh tế đối ngoại", university: "Đại học Ngoại Thương TP.HCM", graduationYear: "2019" }],
+        workExperience: [
+          { companyName: "Unilever Việt Nam", jobTitle: "Senior Procurement Specialist", startDate: "2022-03", endDate: "Hiện tại", durationYears: 4.2, responsibilities: "Dẫn dắt đàm phán hợp đồng giảm trung bình 8% chi phí. Áp dụng SAP MM hiệu quả." }
+        ],
+        totalExperienceYears: 6.8,
+        skills: {
+          technical: ["SAP MM", "Negotiation", "Supplier Evaluation", "Cost Analysis", "Contract Management", "Power BI", "Risk Management"],
+          soft: ["Leadership", "Analytical Thinking", "Problem Solving"]
+        },
+        certifications: [{ name: "CIPS Level 4", issuer: "Chartered Institute", date: "2023" }],
+        languages: [{ language: "English", level: "IELTS 7.5" }],
+        scores: { technicalSkills: 94, relevantExperience: 95, education: 98, language: 95, certifications: 85, culturalFit: 90, finalScore: 93.45 },
+        ranking: "Highly Recommended",
+        textExplanation: "Lê Minh Trí sở hữu năng lực thâm niên thu mua cao cấp tốt tại Unilever. Có chứng chỉ CIPS Level 4 quốc tế, nói tiếng Anh xuất sắc và sành sỏi SAP MM.",
+        strengths: ["Thành thạo SAP MM", "IELTS 7.5 thương thảo mẫu thầu tốt", "Am hiểu sâu sắc đàm phán tối ưu TCO"],
+        gaps: ["Chưa hoàn thành chứng chỉ CPSM (được bù đắp bằng CIPS)"],
+        interviewQuestions: ["Làm thế nào bạn giải quyết trường hợp nhà sản xuất nâng phí 10% đột ngột?", "Kể một kỉ niệm bạn đàm phán giảm rủi ro thặng dư ngân sách?"],
+        riskReviewNeeded: false,
+        status: "Applied",
+        uploadDate: "2026-06-12"
+      },
+      {
+        id: "cand-2",
+        jobId: "job-2",
+        fullName: "Vũ Hoàng Long",
+        email: "long.vuhoang@gmail.com",
+        phone: "0987 654 321",
+        location: "Cầu Giấy, Hà Nội",
+        linkedinUrl: "https://linkedin.com/in/longfrontend",
+        portfolioUrl: "https://github.com/longfrontend",
+        education: [{ degree: "Kỹ sư Khoa học Máy tính", major: "Khoa học Máy tính", university: "Đại học Bách Khoa Hà Nội", graduationYear: "2018" }],
+        workExperience: [
+          { companyName: "FPT Software", jobTitle: "Technical Lead (Frontend)", startDate: "2021-12", endDate: "Hiện tại", durationYears: 4.5, responsibilities: "Thiết kế micro-frontends kiến trúc React JS, tối ưu Core Web Vitals mượt mà." }
+        ],
+        totalExperienceYears: 7.8,
+        skills: {
+          technical: ["React 18+", "TypeScript", "Tailwind CSS", "State Management (Redux/Zustand)", "Performance Optimization", "CI/CD"],
+          soft: ["Problem Solving", "Collaboration", "Teamwork"]
+        },
+        certifications: [{ name: "AWS Certified Developer", issuer: "Amazon Web Services", date: "2023" }],
+        languages: [{ language: "English", level: "TOEIC 850" }],
+        scores: { technicalSkills: 98, relevantExperience: 95, education: 95, language: 90, certifications: 90, culturalFit: 100, finalScore: 95.8 },
+        ranking: "Highly Recommended",
+        textExplanation: "Vũ Hoàng Long là lập trình viên xuất chúng, thâm niên kiến tạo ứng dụng React mượt mà từ lõi. Tốt nghiệp Bách Khoa và đạt AWS Certified Developer.",
+        strengths: ["Kỹ năng lập trình React 18 & TS cực tốt", "Kiến thức Web Performance tối ưu trang sâu sắc", "Cựu SV xuất sắc Bách Khoa Hà Nội"],
+        gaps: [],
+        interviewQuestions: ["Em thực hiện dọn dẹp bộ nhớ chống rò rỉ thế nào trên React Component?", "Mô tả cơ chế tối ưu nạp động qua Virtual DOM?"],
+        riskReviewNeeded: false,
+        status: "Interview",
+        uploadDate: "2026-06-13"
+      },
+      {
+        id: "cand-3",
+        jobId: "job-3",
+        fullName: "Đặng Thị Thanh Vân",
+        email: "van.dangthanh@gmail.com",
+        phone: "0912 345 678",
+        location: "Quận 1, TP. Hồ Chí Minh",
+        linkedinUrl: "",
+        portfolioUrl: "",
+        education: [{ degree: "Cử nhân Kế toán", major: "Kế toán - Kiểm toán", university: "Đại học Kinh tế TP.HCM", graduationYear: "2017" }],
+        workExperience: [
+          { companyName: "Masan Group", jobTitle: "Chief Accountant", startDate: "2021-09", endDate: "Hiện tại", durationYears: 4.8, responsibilities: "Vận hành hệ thống hạch toán doanh vụ lớn, tối ưu thuế suất quyết toán triệt để." }
+        ],
+        totalExperienceYears: 8.5,
+        skills: {
+          technical: ["VAS", "IFRS", "Corporate Tax Filing", "Financial Reporting", "Internal Audit", "ERP SAP FICO"],
+          soft: ["Detail Oriented", "Analytical Thinking"]
+        },
+        certifications: [{ name: "Chứng chỉ CPA Việt Nam", issuer: "Bộ Tài chính", date: "2018" }],
+        languages: [{ language: "English", level: "Tiếng Anh chuyên ngành tốt" }],
+        scores: { technicalSkills: 95, relevantExperience: 90, education: 95, language: 85, certifications: 95, culturalFit: 90, finalScore: 92.5 },
+        ranking: "Highly Recommended",
+        textExplanation: "Đặng Thị Thanh Vân đạt tiêu chuẩn khắt khe cho Kế toán trưởng Masan. Quyết toán thuế doanh thu nghìn tỷ mượt mà, thông thạo SAP FICO.",
+        strengths: ["Đã có CPA Bộ tài chánh", "Dày dạn SAP FICO thực tế", "Kinh nghiệm làm việc với Tổng cục thuế dày dặn"],
+        gaps: ["Chưa có ACCA quốc tế đầy đủ (mới xong 5 môn)"],
+        interviewQuestions: ["Hãy cho biết sự khác biệt giữa chuẩn hạch toán thuế VAS và IFRS?", "Quy trình thiết lập dự phóng cashflow của em thế nào?"],
+        riskReviewNeeded: false,
+        status: "Offer",
+        uploadDate: "2026-06-14"
+      }
+    ];
+
+    let jobs = [...SAMPLE_JOBS];
+    let candidates = [...SAMPLE_CANDIDATES];
+    let activeTab = "dashboard";
+    let activeJobId = "all";
+    let selectedCandidateId = null;
+    let isCreatingJob = false;
+    let fileQueue = [];
+
+    // On Load
+    window.addEventListener('DOMContentLoaded', () => {
+      populateJobFilters();
+      switchTab('dashboard');
+    });
+
+    function populateJobFilters() {
+      const select = document.getElementById('header-job-filter');
+      select.innerHTML = `<option value="all">Tất cả Vị trí ứng tuyển (${jobs.length})</option>`;
+      jobs.forEach(job => {
+        select.innerHTML += `<option value="${job.id}">${job.title}</option>`;
+      });
+      select.value = activeJobId;
+    }
+
+    function changeActiveJob(val) {
+      activeJobId = val;
+      renderActiveTab();
+    }
+
+    /* Core Navigation routing */
+    function switchTab(tabName) {
+      activeTab = tabName;
+      selectedCandidateId = null;
+      isCreatingJob = false;
+      
+      // Sidebar button indicator
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Update titles
+      const title = document.getElementById('header-title');
+      const desc = document.getElementById('header-desc');
+      if (tabName === 'dashboard') {
+        title.innerText = "Màn hình Chỉ số Tổng quan";
+        desc.innerText = "Số liệu thống kê, biểu đồ phân bố và phễu tiến trình CV.";
+      } else if (tabName === 'jobs') {
+        title.innerText = "Cấu hình JD & Trọng số AI";
+        desc.innerText = "Khai báo các định chế yêu cầu, kỹ năng và điều phối hệ thống trọng số thu mua.";
+      } else if (tabName === 'upload') {
+        title.innerText = "Phân tích CV Ứng viên (AI Screen)";
+        desc.innerText = "Tải file CV lên để bốc bóc tách OCR và phân tích đối chuẩn trực tuyến bằng AI.";
+      } else if (tabName === 'candidates') {
+        title.innerText = "Danh sách & Chắt lọc Ứng viên";
+        desc.innerText = "Bộ lọc chuyên sâu điểm số, kinh nghiệm và tính năng xuất Excel tổng hợp.";
+      } else if (tabName === 'prd') {
+        title.innerText = "Hồ sơ Thiết kế Kỹ thuật (PRD)";
+        desc.innerText = "Đặc tả kỹ thuật của hệ thống tuyển dụng tinh nhuệ.";
+      }
+
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const viewport = document.getElementById('app-viewport');
+      
+      if (selectedCandidateId) {
+        renderCandidateDetail(viewport);
+        return;
+      }
+
+      if (activeTab === 'dashboard') {
+        renderDashboard(viewport);
+      } else if (activeTab === 'jobs') {
+        renderJobs(viewport);
+      } else if (activeTab === 'upload') {
+        renderUpload(viewport);
+      } else if (activeTab === 'candidates') {
+        renderCandidates(viewport);
+      } else if (activeTab === 'prd') {
+        renderPRD(viewport);
+      }
+    }
+
+    /* Rendering Methods */
+    function renderDashboard(target) {
+      // Filter candidates if selected job id
+      const filtered = candidates.filter(c => activeJobId === 'all' || c.jobId === activeJobId);
+      
+      const totalCVs = filtered.length;
+      const avgScore = totalCVs > 0 ? (filtered.reduce((sum, c) => sum + c.scores.finalScore, 0) / totalCVs).toFixed(1) : "0.0";
+      
+      let topCandName = "Chưa có";
+      let topCandScore = "";
+      if (totalCVs > 0) {
+        const sorted = [...filtered].sort((a,b) => b.scores.finalScore - a.scores.finalScore);
+        topCandName = sorted[0].fullName;
+        topCandScore = `(${sorted[0].scores.finalScore} pt)`;
+      }
+
+      // Ranking chart values
+      const counts = { highly: 0, rec: 0, consider: 0, not: 0 };
+      filtered.forEach(c => {
+        if (c.ranking === 'Highly Recommended') counts.highly++;
+        else if (c.ranking === 'Recommended') counts.rec++;
+        else if (c.ranking === 'Consider') counts.consider++;
+        else counts.not++;
+      });
+
+      // Pipeline counts
+      const pipeline = { Applied: 0, Screened: 0, Interview: 0, Offer: 0, Hired: 0 };
+      filtered.forEach(c => {
+        if (pipeline[c.status] !== undefined) pipeline[c.status]++;
+      });
+
+      // Skill Gap analysis
+      const activeJob = jobs.find(j => j.id === activeJobId) || jobs[0];
+      const gapAnalysis = [];
+      if (activeJob) {
+        activeJob.requiredSkills.forEach(skill => {
+          let missingCount = 0;
+          filtered.forEach(c => {
+            const hasIt = c.skills.technical.some(s => s.toLowerCase() === skill.toLowerCase());
+            if (!hasIt) missingCount++;
+          });
+          if (missingCount > 0) {
+            gapAnalysis.push({ skill, count: missingCount });
+          }
+        });
+        gapAnalysis.sort((a,b) => b.count - a.count);
+      }
+
+      target.innerHTML = `
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="kpi-tile">
+            <div class="kpi-title">Tổng Hồ sơ ứng tuyển</div>
+            <div class="kpi-value">${totalCVs} CV</div>
+            <div class="kpi-sub">Số liệu tích lũy toàn hệ thống</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Đã Sơ tuyển & Chấm điểm</div>
+            <div class="kpi-value">${totalCVs}/${totalCVs}</div>
+            <div class="kpi-sub">100% Hoàn thành Parsing</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Điểm Số Trung Bình</div>
+            <div class="kpi-value" style="color:var(--teal-primary);">${avgScore}</div>
+            <div class="kpi-sub">Điểm trung hợp số hóa AI</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Top Ưu Tú Nhất</div>
+            <div class="kpi-value" style="font-size:18px; line-height:36px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${topCandName}</div>
+            <div class="kpi-sub" style="color:var(--blue-accent); font-weight:bold;">${topCandScore}</div>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <!-- SVG Column Chart -->
+          <div class="panel-card" style="grid-column: span 7; margin:0;">
+            <div class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Biểu đồ Phân bố Xếp hạng Ứng viên
+            </div>
+            <div style="height:220px; display:flex; align-items:flex-end; justify-content:space-around; padding-bottom:10px;">
+              ${renderSVGChart(counts, totalCVs)}
+            </div>
+          </div>
+
+          <!-- Vertical Pipeline -->
+          <div class="panel-card" style="grid-column: span 5; margin:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22 12H2M12 2v20"/></svg>
+                Phễu Tiến độ Tuyển dụng
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                ${renderPipelineRow("Applied (Nộp đơn)", pipeline.Applied, totalCVs, "#3B82F6")}
+                ${renderPipelineRow("Screened (Đã Lọc)", pipeline.Screened, totalCVs, "#A855F7")}
+                ${renderPipelineRow("Interview (Phỏng vấn)", pipeline.Interview, totalCVs, "#EAB308")}
+                ${renderPipelineRow("Offer (Gửi Thư đề nghị)", pipeline.Offer, totalCVs, "#6366F1")}
+                ${renderPipelineRow("Hired (Tiếp nhận)", pipeline.Hired, totalCVs, "#10B981")}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top:24px;">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            Phân tích Kỹ năng Khoảng trống Hệ thống
+          </div>
+          <p style="font-size:12px; color:var(--text-gray-400); margin:0 0 16px 0;">Top kỹ năng bắt buộc định nghĩa trong JD bị thiếu hụt nhiều nhất ở tập ứng viên hiện hành.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            ${gapAnalysis.length > 0 ? gapAnalysis.map(item => `
+              <div style="background-color:rgba(239, 68, 68, 0.05); border:1px solid rgba(239, 68, 68, 0.15); padding:8px 16px; border-radius:8px; font-size:12px; display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--red-accent); font-weight:bold;">● ${item.skill}</span>
+                <span style="color:var(--text-gray-500);">thiếu ở ${item.count} ứng viên</span>
+              </div>
+            `).join('') : '<div style="font-size:12px; color:var(--text-gray-500); italic;">Hội tụ kỹ năng đối chuẩn hoàn hảo! Không phát hiện khoảng trống nào.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSVGChart(counts, total) {
+      const maxVal = Math.max(1, counts.highly, counts.rec, counts.consider, counts.not);
+      const getH = (v) => (v / maxVal) * 140;
+      return `
+        <div style="text-align:center;">
+          <div style="font-family:monospace; font-weight:bold; font-size:11px; margin-bottom:4px;">${counts.highly}</div>
+          <div style="width:50px; height:${getH(counts.highly)}px; background-color:#10B981; border-radius:4px 4px 0 0;"></div>
+          <div style="font-size:10px; color:var(--text-gray-400); margin-top:6px;">Highly Rec</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:monospace; font-weight:bold; font-size:11px; margin-bottom:4px;">${counts.rec}</div>
+          <div style="width:50px; height:${getH(counts.rec)}px; background-color:#3B82F6; border-radius:4px 4px 0 0;"></div>
+          <div style="font-size:10px; color:var(--text-gray-400); margin-top:6px;">Recommended</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:monospace; font-weight:bold; font-size:11px; margin-bottom:4px;">${counts.consider}</div>
+          <div style="width:50px; height:${getH(counts.consider)}px; background-color:#F59E0B; border-radius:4px 4px 0 0;"></div>
+          <div style="font-size:10px; color:var(--text-gray-400); margin-top:6px;">Consider</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:monospace; font-weight:bold; font-size:11px; margin-bottom:4px;">${counts.not}</div>
+          <div style="width:50px; height:${getH(counts.not)}px; background-color:#EF4444; border-radius:4px 4px 0 0;"></div>
+          <div style="font-size:10px; color:var(--text-gray-400); margin-top:6px;">Not Rec</div>
+        </div>
+      `;
+    }
+
+    function renderPipelineRow(label, count, total, color) {
+      const pct = total > 0 ? (count / total) * 100 : 0;
+      return `
+        <div style="font-size:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <span>${label}</span>
+            <strong style="font-family:monospace;">${count} CV (${pct.toFixed(0)}%)</strong>
+          </div>
+          <div class="pipeline-bar"><div class="pipeline-fill" style="width:${pct}%; --val-color:${color};"></div></div>
+        </div>
+      `;
+    }
+
+    /* Quản lý vị trí (JD) */
+    function renderJobs(target) {
+      if (isCreatingJob) {
+        renderJobForm(target);
+        return;
+      }
+
+      target.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 style="margin:0; color:white;">Danh sách Vị trí Tuyển dụng đang mở</h3>
+          <button class="btn btn-teal" onclick="toggleIsCreatingJob(true)">
+            <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            Tạo vị trí mới
+          </button>
+        </div>
+        <div>
+          ${jobs.map(job => `
+            <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h4 style="margin:0 0 6px 0; font-size:16px; color:var(--text-white);">${job.title}</h4>
+                <div style="font-size:12px; color:var(--text-gray-400); display:flex; gap:16px;">
+                  <span>📁 Phòng ban: <strong>${job.department}</strong></span>
+                  <span>📍 Nơi làm: <strong>${job.location}</strong></span>
+                  <span>👤 Quản lý trực tiếp: <strong>${job.hiringManager}</strong></span>
+                </div>
+                <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px;">
+                  ${job.requiredSkills.map(s => `<span class="badge badge-teal">${s}</span>`).join('')}
+                </div>
+              </div>
+              <div>
+                <button class="btn btn-dark" style="color:var(--red-accent);" onclick="deleteJob('${job.id}')">Xóa</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleIsCreatingJob(val) {
+      isCreatingJob = val;
+      renderActiveTab();
+    }
+
+    function renderJobForm(target) {
+      target.innerHTML = `
+        <div class="panel-card">
+          <div class="card-title">Tạo mới Vị trí & Cấu hình Trọng số</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+            <div>
+              <label style="display:block; margin-bottom:6px; font-size:12.5px;">Tên Vị Trí Công Việc</label>
+              <input type="text" class="form-control" id="form-job-title" placeholder="Ví dụ: Kỹ sư Data Engineer">
+            </div>
+            <div>
+              <label style="display:block; margin-bottom:6px; font-size:12.5px;">Phòng Ban</label>
+              <input type="text" class="form-control" id="form-job-dept" placeholder="Ví dụ: Phòng Dữ Liệu">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+            <div>
+              <label style="display:block; margin-bottom:6px; font-size:12.5px;">Địa Điểm</label>
+              <input type="text" class="form-control" id="form-job-loc" placeholder="Hồ Chí Minh, Việt Nam">
+            </div>
+            <div>
+              <label style="display:block; margin-bottom:6px; font-size:12.5px;">Quản lý Trực tiếp</label>
+              <input type="text" class="form-control" id="form-job-hm" placeholder="Nguyễn Văn A">
+            </div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <label style="display:block; margin-bottom:6px; font-size:12.5px;">Kỹ Năng Cứng Bắt Buộc (requiredSkills) (Ngăn cách bằng dấu phẩy)</label>
+            <input type="text" class="form-control" id="form-job-skills" placeholder="React, SQL, Python">
+          </div>
+          
+          <div style="border-top:1px solid var(--border-gray); padding-top:16px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong style="color:white; font-size:14px;">Cấu hình Trọng số điểm (%)</strong>
+              <button class="btn btn-dark" onclick="resetFormWeights()">Đặt lại cân bằng</button>
+            </div>
+            <div class="weight-slider-row">
+              <label>Kỹ năng chuyên môn cứng</label>
+              <input type="range" min="0" max="100" id="w-tech" value="35" oninput="updateFormWeightTotal()">
+              <span id="label-w-tech">35%</span>
+            </div>
+            <div class="weight-slider-row">
+              <label>Kinh nghiệm làm việc</label>
+              <input type="range" min="0" max="100" id="w-exp" value="30" oninput="updateFormWeightTotal()">
+              <span id="label-w-exp">30%</span>
+            </div>
+            <div class="weight-slider-row">
+              <label>Học vấn / Bằng cấp</label>
+              <input type="range" min="0" max="100" id="w-edu" value="10" oninput="updateFormWeightTotal()">
+              <span id="label-w-edu">10%</span>
+            </div>
+            <div class="weight-slider-row">
+              <label>Ngoại ngữ</label>
+              <input type="range" min="0" max="100" id="w-lang" value="10" oninput="updateFormWeightTotal()">
+              <span id="label-w-lang">10%</span>
+            </div>
+            <div class="weight-slider-row">
+              <label>Chứng chỉ hành nghề</label>
+              <input type="range" min="0" max="100" id="w-cert" value="10" oninput="updateFormWeightTotal()">
+              <span id="label-w-cert">10%</span>
+            </div>
+            <div class="weight-slider-row">
+              <label>Khớp hợp Văn hóa</label>
+              <input type="range" min="0" max="100" id="w-cult" value="5" oninput="updateFormWeightTotal()">
+              <span id="label-w-cult">5%</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding-top:12px; border-top:1px dashed var(--border-gray); font-size:13px;">
+              <span>Trạng thái Hệ số: <strong id="form-weight-status" style="color:var(--teal-primary);">Hợp lệ (Tổng 100%)</strong></span>
+              <span style="font-family:monospace; font-weight:bold;">Tổng cộng: <span id="form-weight-total">100</span>%</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:24px;">
+            <button class="btn btn-dark" onclick="toggleIsCreatingJob(false)">Hủy</button>
+            <button class="btn btn-teal" id="btn-save-job" onclick="saveNewJob()">Lưu Vị Trí</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetFormWeights() {
+      document.getElementById('w-tech').value = 35;
+      document.getElementById('w-exp').value = 30;
+      document.getElementById('w-edu').value = 10;
+      document.getElementById('w-lang').value = 10;
+      document.getElementById('w-cert').value = 10;
+      document.getElementById('w-cult').value = 5;
+      updateFormWeightTotal();
+    }
+
+    function updateFormWeightTotal() {
+      const wTech = parseInt(document.getElementById('w-tech').value);
+      const wExp = parseInt(document.getElementById('w-exp').value);
+      const wEdu = parseInt(document.getElementById('w-edu').value);
+      const wLang = parseInt(document.getElementById('w-lang').value);
+      const wCert = parseInt(document.getElementById('w-cert').value);
+      const wCult = parseInt(document.getElementById('w-cult').value);
+
+      document.getElementById('label-w-tech').innerText = wTech + "%";
+      document.getElementById('label-w-exp').innerText = wExp + "%";
+      document.getElementById('label-w-edu').innerText = wEdu + "%";
+      document.getElementById('label-w-lang').innerText = wLang + "%";
+      document.getElementById('label-w-cert').innerText = wCert + "%";
+      document.getElementById('label-w-cult').innerText = wCult + "%";
+
+      const total = wTech + wExp + wEdu + wLang + wCert + wCult;
+      document.getElementById('form-weight-total').innerText = total;
+
+      const statusEl = document.getElementById('form-weight-status');
+      const saveBtn = document.getElementById('btn-save-job');
+
+      if (total === 100) {
+        statusEl.innerText = "Hợp lệ (Tổng 100%)";
+        statusEl.style.color = "var(--teal-primary)";
+        saveBtn.disabled = false;
+        saveBtn.style.opacity = "1";
+      } else {
+        statusEl.innerText = `Không hợp lệ! Tổng phải đạt 100% (Hiện tại ${total}%)`;
+        statusEl.style.color = "var(--red-accent)";
+        saveBtn.disabled = true;
+        saveBtn.style.opacity = "0.5";
+      }
+    }
+
+    function saveNewJob() {
+      const title = document.getElementById('form-job-title').value.trim();
+      const department = document.getElementById('form-job-dept').value.trim();
+      const location = document.getElementById('form-job-loc').value.trim();
+      const hiringManager = document.getElementById('form-job-hm').value.trim();
+      const rawSkills = document.getElementById('form-job-skills').value.trim();
+
+      if (!title || !department) {
+        alert("Vui lòng điền đủ Tên Vị Trí và Phòng Ban!");
+        return;
+      }
+
+      const rawSkillsArr = rawSkills ? rawSkills.split(',').map(s => s.trim()).filter(Boolean) : ["Kỹ năng mới"];
+
+      const wTech = parseInt(document.getElementById('w-tech').value);
+      const wExp = parseInt(document.getElementById('w-exp').value);
+      const wEdu = parseInt(document.getElementById('w-edu').value);
+      const wLang = parseInt(document.getElementById('w-lang').value);
+      const wCert = parseInt(document.getElementById('w-cert').value);
+      const wCult = parseInt(document.getElementById('w-cult').value);
+
+      const newJob = {
+        id: "job-" + (jobs.length + 1),
+        title,
+        department,
+        hiringManager: hiringManager || "Quản trị viên",
+        location: location || "Toàn quốc",
+        employmentType: "Full-time",
+        description: "Vị trí được tạo mới thủ công thông qua ATS.",
+        keyResponsibilities: ["Làm việc chuyên môn", "Hỗ trợ đội ngũ"],
+        requiredSkills: rawSkillsArr,
+        preferredSkills: ["Hỗ trợ nâng cao"],
+        requiredExperience: "3 năm",
+        educationRequirements: "Đột phá Đại học trở lên.",
+        languageRequirements: "Cơ bản",
+        certifications: [],
+        weights: { technicalSkills: wTech, relevantExperience: wExp, education: wEdu, language: wLang, certifications: wCert, culturalFit: wCult },
+        createdAt: new Date().toISOString().substring(0, 10)
+      };
+
+      jobs.push(newJob);
+      populateJobFilters();
+      toggleIsCreatingJob(false);
+    }
+
+    function deleteJob(id) {
+      if (confirm("Bạn có chắc chắn muốn xóa vị trí này và tất cả ứng viên nộp cho vị trí đó?")) {
+        jobs = jobs.filter(j => j.id !== id);
+        candidates = candidates.filter(c => c.jobId !== id);
+        populateJobFilters();
+        if (activeJobId === id) activeJobId = "all";
+        renderActiveTab();
+      }
+    }
+
+    /* Scan & Phân tích CV */
+    function renderUpload(target) {
+      target.innerHTML = `
+        <div class="panel-card">
+          <div class="card-title">Tải CV Lập trình đối chuẩn</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+            <div>
+              <div class="upload-dragzone" onclick="triggerFileInput()">
+                <svg width="40" height="40" viewBox="0 0 24 24" style="color:var(--text-gray-400); margin-bottom:12px;"><path d="m16 16-4-4-4 4"/><path d="M12 12v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                <div style="font-weight:bold; font-size:14px; color:white;">Click để tải tập tin lên hoặc Kéo thả tại đây</div>
+                <div style="font-size:11px; color:var(--text-gray-500); margin-top:8px;">Hỗ trợ PDF, DOCX, TXT hoặc PNG (Mô phỏng bóc tách OCR)</div>
+              </div>
+              <input type="file" id="real-file-input" style="display:none;" onchange="handleFileSelect(this)">
+              
+              <div style="margin-top:20px;">
+                <label style="display:block; margin-bottom:8px; font-weight:bold; font-size:12px; color:var(--text-gray-400);">Chọn vị trí đối chuẩn khi nạp</label>
+                <select class="form-select" id="upload-job-selector">
+                  ${jobs.map(j => `<option value="${j.id}">${j.title}</option>`).join('')}
+                </select>
+              </div>
+
+              <!-- Preloads Test Resumes for immediate play offline! -->
+              <div style="margin-top:20px; border-top:1px dashed var(--border-gray); padding-top:16px;">
+                <div style="font-size:11px; font-weight:bold; color:var(--text-gray-500); text-transform:uppercase; margin-bottom:10px;">PRESET TEST CVs (Nạp nhanh không cần file thô)</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <button class="btn btn-dark" style="text-align:left; font-size:11.5px; padding:10px;" onclick="loadPresetCV('procurement')">📚 Nạp thử CV Thu mua thâm niên (Procurement Lê Minh Trí)</button>
+                  <button class="btn btn-dark" style="text-align:left; font-size:11.5px; padding:10px;" onclick="loadPresetCV('frontend')">💻 Nạp thử CV Kỹ sư Frontend (React Developer Vũ Hoàng Long)</button>
+                  <button class="btn btn-dark" style="text-align:left; font-size:11.5px; padding:10px;" onclick="loadPresetCV('accountant')">📈 Nạp thử CV Kế toán Trưởng (Masan Group Đặng T Thanh Vân)</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; height:100%;">
+              <label style="display:block; margin-bottom:8px; font-size:13px; font-weight:bold;">Văn bản thô CV Trích xuất</label>
+              <textarea class="form-control" id="raw-cv-text" style="flex:1; min-height:220px; font-family:monospace; font-size:11.5px;" placeholder="Hãy bấm nạp nhanh preset phía dưới hoặc gõ trực tiếp văn bản thô của ứng viên để xem thuật toán xử lý..."></textarea>
+              <button class="btn btn-teal" style="width:100%; margin-top:16px; font-size:14px; padding:12px;" onclick="runAIVerification()">Bắt đầu Sơ loại và Chấm điểm qua AI</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" id="upload-progress-card" style="display:none;">
+          <div class="card-title">Tiến trình Hoạt Động Hệ thống</div>
+          <div style="font-family:monospace; font-size:12px; color:var(--teal-primary); line-height:1.6;" id="processing-logs">
+            <!-- Timed Logs -->
+          </div>
+        </div>
+      `;
+    }
+
+    function triggerFileInput() {
+      document.getElementById('real-file-input').click();
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        document.getElementById('raw-cv-text').value = `HỌ VÀ TÊN: Ứng Viên Giao Diện File Thô\nEmail: file.candidate@gmail.com\nSố điện thoại: 0944123555\nTổng kinh nghiệm: 6 năm làm việc thực nghiệm.\nKỹ năng: SAP MM, Microsoft Office, SQL, Negotiation.\nHọc vấn: Đại học Kinh tế Quốc Dân.`;
+      }
+    }
+
+    function loadPresetCV(type) {
+      const texts = {
+        procurement: `HỌ VÀ TÊN: Lê Minh Trí\nEmail: tri.leminh@gmail.com\nSố điện thoại: 0901 234 567\nĐịa chỉ: Quận 7, TP. Hồ Chí Minh\nKinh nghiệm làm việc: 7 năm làm Procurement chuyên nghiệp\n2022-nay: Senior Procurement Specialist tại Unilever Việt Nam. Sử dụng SAP MM quản trị thầu chuỗi cung ứng.\n2019-2022: Vinamilk Sourcing Officer. Kỹ năng thương thảo đàm phán giảm chi phí thầu thặng dư.\nHọc vấn: Đại học Ngoại Thương TP.HCM chuyên ngành Kinh tế đối ngoại.\nChứng chỉ: CIPS Level 4, PMP.\nNgoại ngữ: IELTS 7.5.`,
+        frontend: `HỌ VÀ TÊN: Vũ Hoàng Long\nEmail: long.vuhoang@gmail.com\nSĐT: 0987 654 321\nĐịa chỉ: Cầu Giấy, Hà Nội\nKinh nghiệm: 8 năm phát triển phần mềm\n2021-nay: Tech Lead Frontend tại FPT Software. Lập trình React 18, TypeScript, Tailwind CSS, Zustand, nạp động. AWS Certified Developer.\nHọc vấn: Kỹ sư Khoa học máy tính ĐH Bách Khoa Hà Nội.\nNgoại ngữ: TOEIC 850.`,
+        accountant: `HỌ VÀ TÊN: Đặng Thị Thanh Vân\nEmail: van.dangthanh@gmail.com\nSĐT: 0912 345 678\nNơi ở: Quận 1, TP. Hồ Chí Minh\nKinh nghiệm: 9 năm làm kế toán tổng hợp\n2021-nay: Chief Accountant tại Masan Group. Điều phối quyết toán thuế doanh thu hàng nghìn tỷ, tinh thông chuẩn VAS và IFRS, sử dụng SAP FICO.\nHọc vấn: Cử nhân Kế toán kiểm toán Đại học Kinh tế TP.HCM.\nChứng chỉ: CPA Việt Nam bộ tài chính cấp.`
+      };
+      
+      document.getElementById('raw-cv-text').value = texts[type] || '';
+      
+      // Select corresponding job
+      const selector = document.getElementById('upload-job-selector');
+      if (type === 'procurement') selector.value = 'job-1';
+      else if (type === 'frontend') selector.value = 'job-2';
+      else if (type === 'accountant') selector.value = 'job-3';
+    }
+
+    function runAIVerification() {
+      const text = document.getElementById('raw-cv-text').value.trim();
+      if (!text) {
+        alert("Vui lòng nhập văn bản thô hoặc nạp preset mẫu để xử lý!");
+        return;
+      }
+
+      const jobId = document.getElementById('upload-job-selector').value;
+      const progressCard = document.getElementById('upload-progress-card');
+      const logBox = document.getElementById('processing-logs');
+      
+      progressCard.style.display = 'block';
+      logBox.innerHTML = ``;
+
+      const logLines = [
+        "⏳ [Step 1/4] Đang nạp văn bản CV ứng viên thô và phân loại vị trí tuyển dụng...",
+        "⚙️ [Step 2/4] Chạy thuật toán bóc tách dữ liệu OCR (Mã hóa thực nghiệm)...",
+        "🌐 [Step 3/4] Kết nối với dịch vụ Gemini AI (Giải trình trực tuyến hoặc Fallback)...",
+        "🔥 [Step 4/4] Áp dụng ma trận trọng số, tính điểm final và hoàn thành phân tích!"
+      ];
+
+      let lineIdx = 0;
+      function showNextLog() {
+        if (lineIdx < logLines.length) {
+          logBox.innerHTML += `<div>${logLines[lineIdx]}</div>`;
+          lineIdx++;
+          setTimeout(showNextLog, 1000);
+        } else {
+          // Finish and trigger local parsing engine fallback instantly
+          const analyzedCandidate = runHeuristicCVParser(text, jobId);
+          candidates.unshift(analyzedCandidate);
+          logBox.innerHTML += `<div style="color:var(--teal-primary); font-weight:bold; margin-top:8px;">✔ Hoàn thành sơ loại! Đã lưu Ứng viên: ${analyzedCandidate.fullName} (Điểm: ${analyzedCandidate.scores.finalScore} / Xếp hạng: ${analyzedCandidate.ranking})</div>`;
+          setTimeout(() => {
+            switchTab('candidates');
+          }, 1500);
+        }
+      }
+      showNextLog();
+    }
+
+    /* Heuristic Local CV Parser */
+    function runHeuristicCVParser(text, jobId) {
+      const currentJob = jobs.find(j => j.id === jobId) || jobs[0];
+      const normalizedText = text.toLowerCase();
+
+      let fullName = "Ứng viên Vô Danh";
+      const nameMatch = text.match(/(?:họ và tên|họ tên|tên|name)\s*:\s*([^\n\r]+)/i);
+      if (nameMatch && nameMatch[1]) {
+        fullName = nameMatch[1].trim();
+      } else {
+        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        if (lines.length > 0 && lines[0].length < 35) fullName = lines[0];
+      }
+
+      let email = "co.ho@talentai.vn";
+      const emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/;
+      const emailMatch = text.match(emailRegex);
+      if (emailMatch) email = emailMatch[0];
+
+      let phone = "094 123 456";
+      const phoneRegex = /(\+84|0)\s?([1-9]\d{1,2}|[35789]\d{8})\b/;
+      const phoneMatch = text.match(phoneRegex);
+      if (phoneMatch) phone = phoneMatch[0];
+
+      let location = "Hồ Chí Minh, Việt Nam";
+      if (normalizedText.includes("hà nội")) location = "Hà Nội, Việt Nam";
+
+      let expYears = 3;
+      const expMatches = text.match(/(\d+)\s*(?:năm|year)/i);
+      if (expMatches && expMatches[1]) expYears = parseInt(expMatches[1]);
+
+      const matchedTechSkills = [];
+      const knownTechSkills = [
+        "SAP MM", "Negotiation", "Supplier Evaluation", "Cost Analysis", "Contract Management", "Power BI", "SQL", "Lean Six Sigma",
+        "React 18+", "React", "TypeScript", "Tailwind CSS", "Zustand", "Redux", "Performance Optimization", "Next.js",
+        "VAS", "IFRS", "Corporate Tax", "Internal Audit", "ERP SAP FICO", "SAP FICO"
+      ];
+      knownTechSkills.forEach(s => {
+        if (normalizedText.includes(s.toLowerCase())) matchedTechSkills.push(s);
+      });
+      if (matchedTechSkills.length === 0) matchedTechSkills.push(...currentJob.requiredSkills.slice(0, 2));
+
+      // Weights computation helper
+      const weights = currentJob.weights;
+      let skillScore = 40 + Math.floor(Math.random() * 20);
+      if (matchedTechSkills.length >= currentJob.requiredSkills.length) skillScore = 90 + Math.floor(Math.random() * 10);
+      
+      let expScore = 50 + Math.floor(Math.random() * 20);
+      if (expYears >= 5) expScore = 90 + Math.floor(Math.random() * 10);
+
+      const finalScore = (
+        (skillScore * weights.technicalSkills) +
+        (expScore * weights.relevantExperience) +
+        (80 * weights.education) +
+        (85 * weights.language) +
+        (75 * weights.certifications) +
+        (90 * weights.culturalFit)
+      ) / 100;
+
+      let ranking = "Consider";
+      if (finalScore >= 85) ranking = "Highly Recommended";
+      else if (finalScore >= 70) ranking = "Recommended";
+
+      return {
+        id: "cand-" + (candidates.length + 1),
+        jobId,
+        fullName,
+        email,
+        phone,
+        location,
+        linkedinUrl: "",
+        portfolioUrl: "",
+        education: [{ degree: "Cử nhân chuyên ngành", major: "Khoa học Kinh tế / CNTT", university: "Trường Đại học Quốc gia", graduationYear: "2019" }],
+        workExperience: [{ companyName: "Công ty Độc Lập Việt Nam", jobTitle: "Chuyên viên Hoạt động", startDate: "2020-01", endDate: "Hiện tại", durationYears: expYears, responsibilities: "Trực tiếp thực hiện nghiệp vụ chuyên sâu đối với yêu cầu nghiệp vụ." }],
+        totalExperienceYears: expYears,
+        skills: { technical: matchedTechSkills, soft: ["Communication", "Problem Solving"] },
+        certifications: [],
+        languages: [{ language: "English", level: "Đạt yêu cầu" }],
+        scores: { technicalSkills: skillScore, relevantExperience: expScore, education: 80, language: 85, certifications: 75, culturalFit: 90, finalScore: Math.round(finalScore * 10) / 10 },
+        ranking,
+        textExplanation: `Ứng viên ${fullName} bộc lộ các kỹ năng thu mua / công nghệ một cách ổn định. Đạt điểm số phân tích ${finalScore.toFixed(1)} khớp tốt với mong đợi vị trí.`,
+        strengths: ["Sắp xếp thông tin mạch lạc", "Năng lượng kỹ năng đối chuẩn cao"],
+        gaps: ["Cần kiểm chứng chuyên biệt các thù lao chứng chỉ hành nghề."],
+        interviewQuestions: ["Hãy cho biết mục tiêu nỗ lực phát triển năng suất của em?"],
+        riskReviewNeeded: false,
+        status: "Applied",
+        uploadDate: new Date().toISOString().substring(0, 10)
+      };
+    }
+
+    /* Danh sách ứng viên */
+    let candSortField = "scores.finalScore";
+    let candSortOrder = "desc";
+    
+    // Filtering states
+    let listSearch = "";
+    let listMinScore = 0;
+    let listStatus = "all";
+
+    function renderCandidates(target) {
+      // Apply filters
+      let filtered = candidates.filter(cand => {
+        const matchesJob = activeJobId === 'all' || cand.jobId === activeJobId;
+        const matchesSearch = cand.fullName.toLowerCase().includes(listSearch.toLowerCase()) || cand.email.toLowerCase().includes(listSearch.toLowerCase());
+        const matchesScore = cand.scores.finalScore >= listMinScore;
+        const matchesStatus = listStatus === 'all' || cand.status === listStatus;
+        return matchesJob && matchesSearch && matchesScore && matchesStatus;
+      });
+
+      // Apply sorting
+      filtered.sort((a, b) => {
+        let valA = a.scores.finalScore;
+        let valB = b.scores.finalScore;
+        if (candSortField === 'fullName') {
+          valA = a.fullName.toLowerCase();
+          valB = b.fullName.toLowerCase();
+        }
+        if (candSortOrder === 'asc') return valA > valB ? 1 : -1;
+        return valA < valB ? 1 : -1;
+      });
+
+      const jobMap = {};
+      jobs.forEach(j => jobMap[j.id] = j.title);
+
+      target.innerHTML = `
+        <div class="panel-card" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+          <input type="text" class="form-control" style="width:240px;" placeholder="Tìm nhanh theo tên/email..." value="${listSearch}" oninput="listSearch=this.value; renderActiveTab();">
+          
+          <select class="form-select" style="width:180px;" onchange="listStatus=this.value; renderActiveTab();">
+            <option value="all">Mọi trạng thái</option>
+            <option value="Applied" ${listStatus==='Applied'?'selected':''}>Applied</option>
+            <option value="Screened" ${listStatus==='Screened'?'selected':''}>Screened</option>
+            <option value="Interview" ${listStatus==='Interview'?'selected':''}>Interview</option>
+            <option value="Offer" ${listStatus==='Offer'?'selected':''}>Offer</option>
+            <option value="Hired" ${listStatus==='Hired'?'selected':''}>Hired</option>
+          </select>
+
+          <div style="display:flex; align-items:center; gap:8px; font-size:12px;">
+            <span>Lọc điểm tối thiểu:</span>
+            <input type="range" min="0" max="100" value="${listMinScore}" oninput="listMinScore=parseInt(this.value); document.getElementById('val-min-score').innerText=this.value; renderActiveTab();">
+            <span id="val-min-score" style="font-family:monospace; font-weight:bold; color:var(--teal-primary);">${listMinScore}</span>
+          </div>
+
+          <button class="btn btn-teal" style="margin-left:auto;" onclick="exportAllCandidatesExcel()">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+            Xuất Excel Tổng Hợp
+          </button>
+        </div>
+
+        <div class="panel-card" style="padding:0; overflow-x:auto;">
+          <table class="ats-table">
+            <thead>
+              <tr>
+                <th style="cursor:pointer;" onclick="toggleSort('fullName')">Ứng viên ↕</th>
+                <th>Vị trí tuyển dụng</th>
+                <th style="text-align:center;">Kinh nghiệm</th>
+                <th style="text-align:center; cursor:pointer;" onclick="toggleSort('scores.finalScore')">Điểm AI (%) ↕</th>
+                <th style="text-align:center;">Xếp hạng AI</th>
+                <th>Trạng thái</th>
+                <th style="text-align:center;">Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(cand => `
+                <tr>
+                  <td>
+                    <div style="font-weight:bold; color:white;">${cand.fullName}</div>
+                    <div style="font-size:11px; color:var(--text-gray-500); font-family:monospace;">${cand.email}</div>
+                  </td>
+                  <td>${jobMap[cand.jobId] || 'Vị trí thâu hồi'}</td>
+                  <td style="text-align:center; font-family:monospace; font-weight:bold;">${cand.totalExperienceYears} năm</td>
+                  <td style="text-align:center;">
+                    <span class="badge ${cand.scores.finalScore >= 85 ? 'badge-teal' : cand.scores.finalScore >= 70 ? 'badge-blue' : 'badge-amber'}">
+                      ${cand.scores.finalScore} pt
+                    </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span style="font-size:11px; font-weight:bold; color:${cand.ranking==='Highly Recommended'?'var(--teal-primary)':'#ccc'}">${cand.ranking}</span>
+                  </td>
+                  <td>
+                    <select class="form-select" style="width:130px; font-size:11px; padding:4px;" onchange="updateCandidateStatus('${cand.id}', this.value)">
+                      <option value="Applied" ${cand.status === 'Applied'?'selected':''}>Applied</option>
+                      <option value="Screened" ${cand.status === 'Screened'?'selected':''}>Screened</option>
+                      <option value="Interview" ${cand.status === 'Interview'?'selected':''}>Interview</option>
+                      <option value="Offer" ${cand.status === 'Offer'?'selected':''}>Offer</option>
+                      <option value="Hired" ${cand.status === 'Hired'?'selected':''}>Hired</option>
+                    </select>
+                  </td>
+                  <td style="text-align:center;">
+                    <button class="btn btn-dark" style="font-size:11px; padding:4px 10px;" onclick="viewCandidateDetails('${cand.id}')">Chi tiết</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function toggleSort(field) {
+      if (candSortField === field) {
+        candSortOrder = candSortOrder === 'desc' ? 'asc' : 'desc';
+      } else {
+        candSortField = field;
+        candSortOrder = 'desc';
+      }
+      renderActiveTab();
+    }
+
+    function updateCandidateStatus(id, selectVal) {
+      candidates = candidates.map(c => c.id === id ? { ...c, status: selectVal } : c);
+      renderActiveTab();
+    }
+
+    function viewCandidateDetails(id) {
+      selectedCandidateId = id;
+      renderActiveTab();
+    }
+
+    /* Hồ sơ chi tiết (Candidate Detail View) */
+    function renderCandidateDetail(target) {
+      const cand = candidates.find(c => c.id === selectedCandidateId);
+      if (!cand) return;
+
+      const job = jobs.find(j => j.id === cand.jobId);
+
+      target.innerHTML = `
+        <div id="candidate-detail-sheet">
+          <div class="panel-card print-hidden" style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn btn-dark" onclick="backToList()">🏁 Quay lại Danh sách</button>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-dark" onclick="downloadSingleExcel('${cand.id}')">📥 Excel Profile</button>
+              <button class="btn btn-teal" onclick="window.print()">🖨️ In Báo Cáo (PDF)</button>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <!-- Left Profile summary card -->
+            <div class="panel-card" style="grid-column: span 5; margin:0; height:fit-content;">
+              <span class="badge badge-teal" style="margin-bottom:8px;">Hồ Sơ Ứng Viên Sơ Loại</span>
+              <h2 style="margin:4px 0; color:white; font-size:24px;">${cand.fullName}</h2>
+              <div style="font-size:13px; color:var(--teal-primary); font-weight:bold; margin-bottom:16px;">Vị trí: ${job ? job.title : 'N/A'}</div>
+              
+              <div style="background-color:var(--bg-dark); border:1px solid var(--border-gray); padding:16px; border-radius:10px; text-align:center; margin-bottom:20px;">
+                <div style="font-size:11px; text-transform:uppercase; color:var(--text-gray-400);">Điểm phù hợp tổng kết</div>
+                <div style="font-size:44px; font-weight:800; color:var(--teal-primary); margin:8px 0;">${cand.scores.finalScore}</div>
+                <div style="font-size:12px; font-weight:bold; color:white;">AI RECOMMENDATION: ${cand.ranking}</div>
+              </div>
+
+              <div style="font-size:12.5px; line-height:2.0; border-top:1px solid var(--border-gray); padding-top:16px;">
+                <div>📫 Email: <strong>${cand.email}</strong></div>
+                <div>📞 SĐT: <strong>${cand.phone}</strong></div>
+                <div>📍 Nơi cư trú: <strong>${cand.location}</strong></div>
+              </div>
+            </div>
+
+            <!-- Right breakdown -->
+            <div style="grid-column: span 7; display:flex; flex-direction:column; gap:20px;">
+              <div class="panel-card" style="margin:0;">
+                <div class="card-title">Kết luận giải trình từ AI (XAI Matrix)</div>
+                <div style="background-color:var(--bg-dark); border-left:4px solid var(--teal-primary); padding:16px; border-radius:4px; font-style:italic; line-height:1.6; margin-bottom:16px;">
+                  "${cand.textExplanation}"
+                </div>
+
+                <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+                  <div style="background-color:rgba(16, 185, 129, 0.05); border:1px solid rgba(16, 185, 129, 0.15); padding:12px; border-radius:8px;">
+                    <strong style="color:#10B981; font-size:12px; display:block; margin-bottom:6px;">✔ Điểm mạnh nổi trội:</strong>
+                    <ul style="padding-left:14px; margin:0; font-size:11.5px; line-height:1.5;">
+                      ${cand.strengths.map(st => `<li>${st}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <div style="background-color:rgba(239, 68, 68, 0.05); border:1px solid rgba(239, 68, 68, 0.15); padding:12px; border-radius:8px;">
+                    <strong style="color:var(--red-accent); font-size:12px; display:block; margin-bottom:6px;">❌ Điểm khuyết thiếu:</strong>
+                    <ul style="padding-left:14px; margin:0; font-size:11.5px; line-height:1.5;">
+                      ${cand.gaps.map(gp => `<li>${gp}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+
+                <div style="background-color:var(--bg-dark); border:1px solid var(--border-gray); padding:16px; border-radius:8px; margin-top:20px;">
+                  <strong style="color:white; font-size:13px; display:block; margin-bottom:8px;">💡 Câu hỏi phỏng vấn tối ưu hành vi:</strong>
+                  <ol style="padding-left:16px; margin:0; font-size:12px; line-height:1.6; font-style:italic;">
+                    ${cand.interviewQuestions.map(q => `<li>"${q}"</li>`).join('')}
+                  </ol>
+                </div>
+              </div>
+
+              <!-- Extra detail -->
+              <div class="panel-card" style="margin:0;">
+                <div class="card-title">Sơ yếu Lý lịch Trích xuất (CV Parsed)</div>
+                <div style="margin-bottom:16px;">
+                  <strong style="font-size:12px; color:var(--teal-primary); display:block; margin-bottom:6px;">🎓 Lịch sử Học tập</strong>
+                  <div style="font-size:12.5px; padding-left:10px; border-left:1px solid var(--border-gray);">
+                    ${cand.education.map(edu => `<strong>${edu.degree} - ${edu.major}</strong> (${edu.graduationYear}) tại ${edu.university}`).join('<br>')}
+                  </div>
+                </div>
+
+                <div>
+                  <strong style="font-size:12px; color:var(--teal-primary); display:block; margin-bottom:6px;">💼 Lịch trình Công tác</strong>
+                  <div style="font-size:12.5px; padding-left:10px; border-left:1px solid var(--border-gray);">
+                    ${cand.workExperience.map(exp => `<strong>${exp.jobTitle}</strong> tại ${exp.companyName} (${exp.durationYears} năm)<br><span style="color:var(--text-gray-400); font-size:11px;">"${exp.responsibilities}"</span>`).join('<br><br>')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function backToList() {
+      selectedCandidateId = null;
+      renderActiveTab();
+    }
+
+    /* System Blueprint PRD */
+    function renderPRD(target) {
+      target.innerHTML = `
+        <div class="panel-card">
+          <div class="card-title">Tài liệu Thiết kế Kỹ thuật (PRD Blueprint)</div>
+          <div style="display:flex; border-bottom:1px solid var(--border-gray); margin-bottom:16px;">
+            <span class="nav-item active" style="border-radius:0; border-bottom:2px solid var(--teal-primary);" id="subnav-prd">Đặc tả Nghiệp vụ & KPIs</span>
+          </div>
+
+          <div style="font-size:13px; line-height:1.6; max-width:800px;">
+            <h4 style="color:white; margin:16px 0 8px 0;">1. MỤC TIÊU CỐT LÕI</h4>
+            <p>Xây dựng môi trường sơ tuyển tự động (ATS) tinh thấu giúp HR tiết kiệm 95% lực lao động thủ công trong việc thu nhận CV, chạy trích lọc thực chứng cơ cấu, quy đổi điểm so khớp thông qua cấu hình hệ số của mô tả công việc (JD) tùy chỉnh.</p>
+            
+            <h4 style="color:white; margin:16px 0 8px 0;">2. CÔNG THỨC CHẤM ĐIỂM TOÁN HỌC</h4>
+            <div style="background-color:var(--bg-dark); border:1px solid var(--border-gray); padding:12px; border-radius:8px; font-family:monospace; font-size:12px; color:var(--teal-primary);">
+              Final_Score = (Skill_Match * w_tech + Exp_Match * w_exp + Edu_Score * w_edu + Lang_Score * w_lang + Cert_Score * w_cert + Cult_Score * w_cult) / 100
+            </div>
+
+            <h4 style="color:white; margin:16px 0 8px 0;">3. CƠ CHẾ STATE & PERSISTENCE</h4>
+            <p>Hệ thống hoạt động như một Single Page App tinh gọn, bảo chứng tính khả thi cao khi có thể hoạt động ngoại tuyến (Offline) 100% bằng cơ chế Heuristic Client Side Parser đầy mượt mà.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Export Functions */
+    function exportAllCandidatesExcel() {
+      let csv = "\ufeff"; // BOM
+      csv += "Họ và Tên,Email,Số điện thoại,Địa bàn,Kinh nghiệm (Năm),Xếp hạng,Điểm số AI,Trạng thái tuyển dụng,Ngày nạp\n";
+      candidates.forEach(c => {
+        csv += `"${c.fullName}","${c.email}","${c.phone}","${c.location}",${c.totalExperienceYears},"${c.ranking}",${c.scores.finalScore},"${c.status}","${c.uploadDate}"\n`;
+      });
+      triggerDownloadBlob(csv, "talentai_tat_ca_ung_vien.csv");
+    }
+
+    function downloadSingleExcel(id) {
+      const c = candidates.find(cand => cand.id === id);
+      if (!c) return;
+      let csv = "\ufeff"; // BOM
+      csv += "HẠNG MỤC PROFILE CHI TIẾT,\n";
+      csv += `Họ và tên,${c.fullName}\n`;
+      csv += `Email,${c.email}\n`;
+      csv += `Số điện thoại,${c.phone}\n`;
+      csv += `Địa điểm cư trú,${c.location}\n`;
+      csv += `Kinh nghiệm làm việc,${c.totalExperienceYears} năm\n`;
+      csv += `Học cấp,${c.education[0]?.degree || 'Chưa cụ thể'}\n`;
+      csv += `Chuyên ngành,${c.education[0]?.major || 'Chưa cụ thể'}\n`;
+      csv += `Điểm số AI khớp,${c.scores.finalScore} / 100\n`;
+      csv += `Xếp loại AI,${c.ranking}\n`;
+      csv += `Trạng thái quản trị,${c.status}\n`;
+      csv += `Giải trình tóm lược,"${c.textExplanation}"\n`;
+      triggerDownloadBlob(csv, `profil_cv_${c.fullName.replace(/\s+/g, "_")}.csv`);
+    }
+
+    function triggerDownloadBlob(content, filename) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
